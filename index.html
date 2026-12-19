@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b10">
+<title>SEATFORM — Yolculukta telefonun için yer aç.</title>
+<style>
+:root {
+  --bg: #080b10;
+  --panel: #10151d;
+  --muted: #a1aab8;
+  --white: #f5f7fa;
+  --blue: #7bb7ff;
+  --line: rgba(255,255,255,.12);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing: -.025em;
+}
+a { color: inherit; text-decoration: none; }
+
+.nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7vw;
+  border-bottom: 1px solid var(--line);
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 5;
+}
+.logo {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: .19em;
+}
+.logo span { color: var(--blue); }
+.navlinks {
+  display: flex;
+  gap: 34px;
+  color: #c1c8d2;
+  font-size: 13px;
+}
+.navlinks a:hover { color: white; }
+.nav-cta {
+  border: 1px solid rgba(255,255,255,.35);
+  padding: 11px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+}
+
+.hero {
+  min-height: 790px;
+  padding: 160px 8vw 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4vw;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 73% 45%,rgba(38,103,175,.22),transparent 39%),
+    linear-gradient(135deg,#080b10 30%,#0b111a 100%);
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 700;
+}
+.hero h1 {
+  font-size: clamp(48px,6vw,82px);
+  line-height: .98;
+  letter-spacing: -.075em;
+  margin: 22px 0 24px;
+  max-width: 650px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: #8dbfff;
+}
+.lead {
+  font-size: 18px;
+  line-height: 1.65;
+  color: #aeb8c6;
+  max-width: 480px;
+}
+.actions {
+  display: flex;
+  gap: 13px;
+  margin-top: 36px;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 22px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 650;
+  transition: .25s;
+}
+.btn.primary {
+  background: #f4f7fb;
+  color: #080b10;
+}
+.btn.primary:hover {
+  transform: translateY(-3px);
+  background: #cfe4ff;
+}
+.btn.secondary {
+  border: 1px solid var(--line);
+  color: #e7edf5;
+}
+.micro {
+  margin-top: 28px;
+  color: #718096;
+  font-size: 11px;
+  letter-spacing: .06em;
+}
+
+.visual {
+  height: 510px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.halo {
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  border: 1px solid rgba(123,183,255,.15);
+  box-shadow: 0 0 100px rgba(40,110,190,.12),
+              inset 0 0 80px rgba(40,110,190,.05);
+}
+.halo:before,.halo:after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(123,183,255,.12);
+  border-radius: 50%;
+  inset: 35px;
+}
+.halo:after { inset: 75px; }
+
+.product {
+  position: relative;
+  width: min(360px,80%);
+  height: 270px;
+  transform: perspective(900px) rotateY(-17deg) rotateX(7deg);
+  filter: drop-shadow(0 35px 45px rgba(0,0,0,.55));
+  animation: float 6s ease-in-out infinite;
+}
+.back {
+  position: absolute;
+  left: 40px;
+  top: 25px;
+  width: 260px;
+  height: 170px;
+  border-radius: 22px;
+  background: linear-gradient(145deg,#27313d,#101720 55%,#080c12);
+  border: 1px solid #465463;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.18),
+              12px 20px 35px rgba(0,0,0,.45);
+}
+.back:before {
+  content: "";
+  position: absolute;
+  left: 20px; right: 20px; top: 18px;
+  height: 5px;
+  border-radius: 9px;
+  background: linear-gradient(90deg,#6da9ec,#1b2b40);
+  opacity: .8;
+}
+.back:after {
+  content: "SEATFORM";
+  position: absolute;
+  bottom: 17px; left: 20px;
+  font-size: 9px;
+  letter-spacing: .22em;
+  color: #8192a7;
+}
+.arm {
+  position: absolute;
+  width: 32px;
+  height: 118px;
+  background: linear-gradient(90deg,#121a24,#34404d,#111923);
+  border: 1px solid #485666;
+  top: 130px; left: 154px;
+  border-radius: 12px;
+}
+.foot {
+  position: absolute;
+  top: 236px; left: 115px;
+  width: 112px; height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(#273442,#0e151e);
+  border: 1px solid #536477;
+}
+.phone {
+  position: absolute;
+  top: 0; left: 105px;
+  width: 130px; height: 235px;
+  border-radius: 24px;
+  background: linear-gradient(135deg,#252e3a,#05080d);
+  border: 2px solid #758397;
+  padding: 7px;
+  box-shadow: 0 18px 30px rgba(0,0,0,.6);
+  transform: rotate(2deg);
+}
+.screen {
+  height: 100%;
+  border-radius: 17px;
+  background: radial-gradient(circle at 50% 35%,#244e7b,#101d31 48%,#070b13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  overflow: hidden;
+}
+.screen:before {
+  content: "";
+  width: 38px;
+  height: 5px;
+  border-radius: 10px;
+  background: #02060c;
+  position: absolute;
+  top: 13px;
+}
+.screen b {
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: #d7eaff;
+}
+.screen span { font-size: 8px; color: #9bb4d2; }
+.glow {
+  position: absolute;
+  width: 250px; height: 250px;
+  background: #3985d8;
+  filter: blur(100px);
+  opacity: .15;
+}
+.float-tag {
+  position: absolute;
+  right: -2%;
+  bottom: 18%;
+  border: 1px solid rgba(123,183,255,.28);
+  background: rgba(10,18,28,.8);
+  padding: 13px 17px;
+  border-radius: 12px;
+  font-size: 11px;
+  color: #d9e9fb;
+  backdrop-filter: blur(12px);
+}
+.float-tag strong {
+  display: block;
+  color: var(--blue);
+  font-size: 10px;
+  letter-spacing: .1em;
+  margin-bottom: 5px;
+}
+@keyframes float {
+  0%,100% {
+    transform: perspective(900px) rotateY(-17deg) rotateX(7deg) translateY(0);
+  }
+  50% {
+    transform: perspective(900px) rotateY(-17deg) rotateX(7deg) translateY(-12px);
+  }
+}
+
+.section { padding: 120px 8vw; }
+.section-head { max-width: 720px; margin-bottom: 55px; }
+.section h2 {
+  font-size: clamp(36px,4vw,58px);
+  line-height: 1.03;
+  letter-spacing: -.065em;
+  margin: 16px 0;
+}
+.section p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.problem {
+  background: #eef2f6;
+  color: #111820;
+}
+.problem .eyebrow { color: #316da9; }
+.problem p { color: #596575; }
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7vw;
+  align-items: center;
+}
+.quote {
+  font-size: clamp(26px,3vw,40px);
+  line-height: 1.2;
+  letter-spacing: -.05em;
+  font-weight: 650;
+}
+.quote span { color: #367fc2; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin-top: 45px;
+}
+.stat {
+  border-top: 1px solid rgba(0,0,0,.18);
+  padding-top: 17px;
+}
+.stat b {
+  font-size: 27px;
+  display: block;
+  letter-spacing: -.05em;
+}
+.stat span {
+  font-size: 11px;
+  color: #647181;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+.feature {
+  min-height: 260px;
+  background: linear-gradient(145deg,#121a25,#0d121a);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 27px;
+  position: relative;
+  overflow: hidden;
+}
+.feature .num {
+  font-size: 11px;
+  color: var(--blue);
+  letter-spacing: .15em;
+}
+.feature h3 {
+  font-size: 22px;
+  letter-spacing: -.04em;
+  margin: 50px 0 10px;
+}
+.feature p {
+  font-size: 14px;
+  margin: 0;
+  color: #98a5b5;
+}
+.feature:after {
+  content: "";
+  position: absolute;
+  width: 120px; height: 120px;
+  border: 1px solid rgba(123,183,255,.12);
+  border-radius: 50%;
+  right: -35px; top: -35px;
+}
+
+.process { background: #0d131c; }
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  margin-top: 50px;
+}
+.step {
+  padding: 25px 22px 0 0;
+  border-right: 1px solid var(--line);
+  margin-right: 22px;
+}
+.step:last-child { border: 0; }
+.step b {
+  font-size: 12px;
+  color: var(--blue);
+  letter-spacing: .15em;
+}
+.step h3 { font-size: 18px; margin: 23px 0 8px; }
+.step p { font-size: 13px; }
+.note {
+  font-size: 12px !important;
+  color: #718096 !important;
+  margin-top: 35px;
+}
+
+.final {
+  padding: 120px 8vw;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 100%,rgba(47,112,184,.2),transparent 55%),#080b10;
+}
+.final h2 {
+  font-size: clamp(42px,6vw,76px);
+  line-height: 1;
+  letter-spacing: -.07em;
+  max-width: 850px;
+  margin: 20px auto;
+}
+.final p {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 520px;
+  margin: 20px auto 35px;
+  line-height: 1.7;
+}
+.footer {
+  padding: 25px 8vw;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  color: #657184;
+  font-size: 11px;
+  letter-spacing: .06em;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease,transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media(max-width:850px) {
+  .nav { padding: 0 6vw; }
+  .navlinks { display: none; }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 135px 7vw 65px;
+    min-height: auto;
+  }
+  .visual { height: 390px; }
+  .halo { width: 330px; height: 330px; }
+  .problem-grid { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr; }
+  .feature { min-height: 210px; }
+  .feature h3 { margin-top: 32px; }
+  .process-grid {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 25px;
+  }
+  .step { min-height: 160px; }
+  .section { padding: 85px 7vw; }
+  .stats { gap: 10px; }
+  .stat b { font-size: 22px; }
+  .float-tag { right: 0; bottom: 8%; }
+}
+@media(max-width:480px) {
+  .hero h1 { font-size: 48px; }
+  .lead { font-size: 16px; }
+  .visual { height: 330px; }
+  .product {
+    transform: scale(.82) perspective(900px) rotateY(-17deg) rotateX(7deg);
+  }
+  .process-grid { grid-template-columns: 1fr; }
+  .step {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 15px;
+  }
+  .footer { gap: 15px; flex-direction: column; }
+  .nav-cta { font-size: 10px; padding: 9px 12px; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#">SEAT<span>FORM</span></a>
+  <nav class="navlinks">
+    <a href="#fikir">Fikir</a>
+    <a href="#ozellikler">Özellikler</a>
+    <a href="#uretim">Üretim</a>
+  </nav>
+  <a class="nav-cta" href="#proje">Projeyi keşfet ↗</a>
+</header>
+
+<main>
+<section class="hero">
+ <div class="hero-copy reveal">
+  <div class="eyebrow">Daha iyi yolculuklar için tasarlandı</div>
+  <h1>Telefonun için<br><em>yer aç.</em></h1>
+  <p class="lead">
+    Otobüs yolculuklarında telefonu güvenli ve rahat kullanmak için
+    geliştirilen, koltuk arkasına takılabilen 3D baskı telefon tutacağı konsepti.
+  </p>
+  <div class="actions">
+    <a class="btn primary" href="#fikir">Projeyi keşfet <span style="margin-left:12px">↗</span></a>
+    <a class="btn secondary" href="#uretim">Nasıl üretiliyor?</a>
+  </div>
+  <div class="micro">ÜRÜN GELİŞTİRME PROJESİ · 3D BASKI KONSEPTİ</div>
+ </div>
+
+ <div class="visual reveal" aria-label="Telefon tutacağı konsept illüstrasyonu">
+  <div class="glow"></div>
+  <div class="halo"></div>
+  <div class="product">
+    <div class="back"></div>
+    <div class="arm"></div>
+    <div class="foot"></div>
+    <div class="phone">
+      <div class="screen">
+        <b>SEATFORM</b>
+        <span>Yolculuk modu</span>
+      </div>
+    </div>
+  </div>
+  <div class="float-tag">
+    <strong>CONCEPT 01</strong>
+    Koltuk arkası kullanım
+  </div>
+ </div>
+</section>
+
+<section class="section problem" id="fikir">
+ <div class="problem-grid">
+  <div class="reveal">
+    <div class="eyebrow">Çıkış noktası</div>
+    <div class="quote">
+      Uzun yolculukta telefonu elde tutmak zorunda kalmak
+      <span>küçük ama gerçek</span> bir sorun.
+    </div>
+  </div>
+  <div class="reveal">
+    <p>
+      Otobüste video izlerken, bir şeyler okurken veya görüntülü içerik
+      takip ederken telefonu sabit tutmak yorucu olabilir. SEATFORM,
+      bu deneyimi daha düzenli ve konforlu hâle getirme fikrinden doğdu.
+    </p>
+    <div class="stats">
+      <div class="stat"><b>01</b><span>Kolay erişim</span></div>
+      <div class="stat"><b>02</b><span>Sabit kullanım</span></div>
+      <div class="stat"><b>03</b><span>Kompakt tasarım</span></div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="ozellikler">
+ <div class="section-head reveal">
+  <div class="eyebrow">Tasarım yaklaşımı</div>
+  <h2>İşlev önce gelir.<br>Detaylar onu tamamlar.</h2>
+  <p>
+    Konsept, otobüs koltuğunun arkasında pratik kullanım ve kolay üretim
+    hedefleriyle şekillendiriliyor.
+  </p>
+ </div>
+ <div class="features">
+  <article class="feature reveal">
+    <div class="num">01 / MONTAJ</div>
+    <h3>Koltuk arkasına uyum</h3>
+    <p>
+      Koltuk arkasında kullanılabilecek bir bağlantı yapısı hedeflenir.
+      Kesin ölçüler prototip testleriyle belirlenir.
+    </p>
+  </article>
+  <article class="feature reveal">
+    <div class="num">02 / KULLANIM</div>
+    <h3>Yatay telefon desteği</h3>
+    <p>
+      Video izleme deneyimini desteklemek için yatay kullanım odağa alınır.
+    </p>
+  </article>
+  <article class="feature reveal">
+    <div class="num">03 / ÜRETİM</div>
+    <h3>3D yazıcıyla üretim</h3>
+    <p>
+      Parçalı ve geliştirilebilir yapı sayesinde prototip üzerinde
+      değişiklik yapmak kolaylaşır.
+    </p>
+  </article>
+ </div>
+</section>
+
+<section class="section process" id="uretim">
+ <div class="section-head reveal">
+  <div class="eyebrow">Fikirden prototipe</div>
+  <h2>Önce tasarla.<br>Sonra dene, geliştir.</h2>
+  <p>
+    Ürün henüz geliştirme aşamasında. Aşağıdaki süreç, prototipin
+    izlemeyi hedeflediği üretim adımlarını gösterir.
+  </p>
+ </div>
+ <div class="process-grid">
+  <div class="step reveal">
+    <b>01 — MODELLEME</b>
+    <h3>3D tasarım</h3>
+    <p>Telefon ölçüleri ve koltuk bağlantısı dikkate alınarak model hazırlanır.</p>
+  </div>
+  <div class="step reveal">
+    <b>02 — BASKI</b>
+    <h3>Prototip üretimi</h3>
+    <p>Model uygun baskı ayarlarıyla 3D yazıcıdan alınır.</p>
+  </div>
+  <div class="step reveal">
+    <b>03 — DENEME</b>
+    <h3>Uyum kontrolü</h3>
+    <p>Telefonun oturuşu, denge ve bağlantı noktaları kontrol edilir.</p>
+  </div>
+  <div class="step reveal">
+    <b>04 — İYİLEŞTİRME</b>
+    <h3>Revizyon</h3>
+    <p>Test sonuçlarına göre ölçüler ve tasarım yeniden düzenlenir.</p>
+  </div>
+ </div>
+ <p class="note">
+  Not: Sayfadaki ürün çizimi konsept anlatımı içindir; tamamlanmış
+  veya test edilmiş ürün fotoğrafı değildir.
+ </p>
+</section>
+
+<section class="final" id="proje">
+ <div class="eyebrow reveal">SEATFORM · PROJE</div>
+ <h2 class="reveal">Yolculukta daha rahat bir deneyim.</h2>
+ <p class="reveal">
+   Basit bir ihtiyacı, üretilebilir bir tasarım fikrine dönüştürmek için geliştiriliyor.
+ </p>
+ <a class="btn primary reveal" href="#fikir">Konsepti incele ↗</a>
+</section>
+</main>
+
+<footer class="footer">
+  <span>© 2026 SEATFORM — Tasarım konsepti</span>
+  <span>3D PRINTED PRODUCT DEVELOPMENT</span>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: .12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
